@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMR — Performance Nutrition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:       #0A0805;
+  --bg-1:        #110C06;
+  --bg-2:        #1A1208;
+  --bg-3:        #221508;
+  --bg-4:        #2C1A0A;
+  --bg-5:        #36200C;
+  --bg-6:        #40260E;
+  --date-brown:  #3D1F0A;
+  --date-mid:    #7A3B12;
+  --amber:       #C4721A;
+  --amber-light: #E8A84C;
+  --amber-pale:  rgba(196,114,26,0.1);
+  --sand:        #F2EBD9;
+  --sand-dim:    rgba(242,235,217,0.55);
+  --sand-muted:  rgba(242,235,217,0.32);
+  --border:      rgba(196,114,26,0.15);
+  --border-soft: rgba(242,235,217,0.07);
+  --pre:         #4A8C28;
+  --intra:       #B8921A;
+  --post:        #2E6898;
+  --focus:       #B82A28;
+  --pre-vis:     #081408;
+  --intra-vis:   #120C04;
+  --post-vis:    #040E18;
+  --focus-vis:   #180606;
+  --pg-a:        #182E0A;
+  --pg-b:        #0A1406;
+  --ig-a:        #221608;
+  --ig-b:        #0E0804;
+  --og-a:        #0C1828;
+  --og-b:        #040810;
+  --fg-a:        #280A0A;
+  --fg-b:        #100404;
+  --off-white:   #FAF7F2;
+  --sand-deep:   #E2D6BE;
+  --on-light:    rgba(61,31,10,0.38);
+  --hero-sand:   #EDD9C2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--sand);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.fade { animation: fadeUp 0.7s ease both; }
+.d1  { animation-delay: 0.05s; }
+.d2  { animation-delay: 0.15s; }
+.d3  { animation-delay: 0.28s; }
+.d4  { animation-delay: 0.40s; }
+.d5  { animation-delay: 0.50s; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--amber-pale);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 24px;
+}
+.pill-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+.outline {
+  -webkit-text-stroke: 2px rgba(242,235,217,0.2);
+  color: transparent;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 66px; z-index: 200;
+  background: var(--black);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 44px;
+}
+.nav-logo {
+  font-size: 22px; font-weight: 800;
+  color: var(--sand); text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav-logo .dot { color: var(--amber); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--sand-muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sand); }
+.nav-cta {
+  background: var(--amber); color: var(--black);
+  border-radius: 100px; padding: 11px 26px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+/* ── HERO ── */
+#hero {
+  background: var(--hero-sand);
+  min-height: 100vh; padding-top: 66px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.hero-bg {
+  position: absolute; bottom: -60px; left: -10px;
+  font-size: clamp(180px, 26vw, 380px);
+  font-weight: 800; letter-spacing: -0.03em;
+  color: rgba(61,31,10,0.05);
+  line-height: 1; pointer-events: none;
+  user-select: none; z-index: 0;
+}
+.hero-main {
+  flex: 1; z-index: 1;
+  display: grid; grid-template-columns: 1fr 480px;
+  gap: 48px; align-items: center;
+  padding: 64px 44px 44px;
+}
+.hero-img-wrap {
+  position: relative; display: flex;
+  align-items: center; justify-content: center;
+}
+.hero-img-wrap img {
+  width: 100%; max-width: 460px;
+  border-radius: 24px;
+  object-fit: cover;
+  display: block;
+}
+h1.hero-h1 {
+  font-size: clamp(50px, 7.5vw, 106px);
+  font-weight: 800; line-height: 1.0;
+  letter-spacing: -0.025em; color: var(--date-brown);
+  margin-bottom: 24px;
+}
+.hero-sub {
+  font-size: 16px; font-weight: 400;
+  color: rgba(61,31,10,0.6); line-height: 1.7;
+  max-width: 500px; margin-bottom: 36px;
+}
+.hero-sub strong { font-weight: 600; color: var(--date-brown); }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--amber); color: var(--black);
+  border-radius: 100px; padding: 14px 32px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px;
+  border: none; cursor: pointer; text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--sand-dim);
+  border-radius: 100px; padding: 14px 24px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600; font-size: 13px;
+  border: 1.5px solid var(--border); cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-ghost:hover { border-color: var(--amber); color: var(--sand); transform: translateY(-1px); }
+.hero-panel {
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 18px; padding: 4px;
+}
+.hero-panel-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; border-radius: 14px; overflow: hidden;
+}
+.h-stat { background: var(--bg-3); padding: 22px 20px; border-radius: 8px; }
+.h-stat-n {
+  font-size: 40px; font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px;
+}
+.h-stat-l { font-size: 11px; font-weight: 500; color: var(--sand-muted); }
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--amber);
+  padding: 10px 0; overflow: hidden; white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker 22s linear infinite;
+}
+.ticker-item {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--black); padding: 0 18px;
+}
+
+/* ── PROBLEM ── */
+#problem {
+  background: var(--bg-2); padding: 100px 44px;
+  border-top: 1px solid var(--border-soft);
+}
+#problem .prob-body { max-width: 680px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.sec-h2 {
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.025em; color: var(--sand);
+}
+.prob-body {
+  font-size: 15px; font-weight: 400;
+  color: var(--sand-muted); line-height: 1.75;
+  margin-top: 20px;
+}
+.prob-body strong { font-weight: 600; color: var(--sand); }
+.p-cards { display: flex; flex-direction: column; gap: 12px; }
+.p-card {
+  background: var(--bg-3); border: 1px solid var(--border-soft);
+  border-radius: 12px; padding: 22px 24px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: border-color 0.25s, transform 0.25s;
+  opacity: 0; transform: translateY(16px);
+}
+.p-card.visible {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              border-color 0.25s, box-shadow 0.25s;
+}
+.p-card:hover { border-color: var(--border); transform: translateX(4px); }
+.p-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.p-card-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.p-card-body { font-size: 12px; font-weight: 400; color: var(--sand-muted); line-height: 1.65; }
+
+/* ── WHY DATES ── */
+#why-dates {
+  background: var(--off-white); padding: 100px 44px;
+  border-top: 1px solid var(--sand-deep);
+}
+.wd-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.stats-kicker {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--on-light); margin-bottom: 4px;
+}
+.stat-row {
+  display: grid; grid-template-columns: 140px 1fr;
+  gap: 20px; align-items: center;
+  padding: 26px 0; border-top: 1px solid var(--sand-deep);
+}
+.stat-row:last-child { border-bottom: 1px solid var(--sand-deep); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 62px; font-weight: 300; font-style: italic;
+  color: var(--amber); line-height: 1; letter-spacing: -0.01em;
+}
+.stat-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--date-brown); margin-bottom: 7px;
+}
+.stat-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: rgba(61,31,10,0.6); line-height: 1.75;
+}
+.wd-cards { display: flex; flex-direction: column; }
+.wd-card-row {
+  display: grid; grid-template-columns: 44px 1fr;
+  gap: 20px; align-items: start;
+  padding: 26px 0; border-top: 1px solid var(--sand-deep);
+  opacity: 0; transform: translateY(16px);
+}
+.wd-card-row:last-child { border-bottom: 1px solid var(--sand-deep); }
+.wd-card-row.visible {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.wd-icon { padding-top: 2px; flex-shrink: 0; }
+.wd-card-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--date-brown); margin-bottom: 7px;
+}
+.wd-card-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: rgba(61,31,10,0.6); line-height: 1.75;
+}
+
+/* ── PRODUCTS ── */
+#products {
+  background: var(--bg-3); padding: 100px 44px;
+  border-top: 1px solid var(--border-soft);
+}
+.prod-hdr {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 40px;
+}
+.prod-title {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.05; color: var(--sand);
+}
+.link-ghost {
+  font-size: 13px; font-weight: 600; color: var(--sand-muted);
+  background: none; border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: color 0.2s; padding: 0;
+}
+.link-ghost:hover { color: var(--sand); }
+.tab-row { display: flex; gap: 8px; margin-bottom: 20px; }
+.tab {
+  flex: 1; padding: 14px 0; text-align: center; cursor: pointer;
+  background: var(--bg-2); border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.25s;
+}
+.tab:hover { background: var(--bg-4); }
+.tab.t-pre   { background: var(--bg-4); border-color: rgba(74,140,40,0.4); }
+.tab.t-intra { background: var(--bg-4); border-color: rgba(184,146,26,0.4); }
+.tab.t-post  { background: var(--bg-4); border-color: rgba(46,104,152,0.4); }
+.tab.t-focus { background: var(--bg-4); border-color: rgba(184,42,40,0.4); }
+.t-name {
+  display: block; font-size: 18px; font-weight: 800;
+  letter-spacing: -0.01em; color: var(--sand-muted);
+  transition: color 0.25s;
+}
+.tab.t-pre   .t-name { color: var(--pre); }
+.tab.t-intra .t-name { color: var(--intra); }
+.tab.t-post  .t-name { color: var(--post); }
+.tab.t-focus .t-name { color: var(--focus); }
+.t-time { display: block; font-size: 10px; font-weight: 500; color: var(--sand-muted); margin-top: 4px; }
+
+.panel {
+  display: none; opacity: 0;
+  grid-template-columns: 1fr 1fr; min-height: 540px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+  transition: opacity 0.28s ease;
+}
+.panel.p-show { display: grid; }
+.panel.p-fade { opacity: 1; }
+
+.panel-vis {
+  display: flex; align-items: stretch; justify-content: center;
+  padding: 0; position: relative; overflow: hidden;
+}
+.vis-pre   { background: var(--pre-vis); }
+.vis-intra { background: var(--intra-vis); }
+.vis-post  { background: var(--post-vis); }
+.vis-focus { background: var(--focus-vis); }
+
+.pouch { position: relative; width: 100%; flex-shrink: 0; }
+.pouch svg { filter: drop-shadow(0 20px 40px rgba(0,0,0,0.55)); display: block; }
+.pouch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.badges {
+  position: absolute; right: 16px; bottom: 24px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 10;
+}
+.badge {
+  background: var(--bg-4); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px; white-space: nowrap;
+  opacity: 0; transform: translateX(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.badge.bin { opacity: 1; transform: translateX(0); }
+.b-name { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sand); }
+.b-dose { display: block; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--amber); margin-top: 1px; }
+
+.panel-det {
+  padding: 48px 44px; display: flex;
+  flex-direction: column; border-left: 1px solid var(--sand-deep);
+  overflow-y: auto; background: var(--off-white);
+}
+.det-kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.det-name { font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px; }
+.det-tag { font-size: 15px; font-weight: 400; font-style: italic; color: var(--on-light); margin-bottom: 24px; }
+.det-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); margin-bottom: 7px; }
+.det-how { font-size: 12px; font-weight: 400; color: var(--on-light); line-height: 1.75; margin-bottom: 24px; }
+
+.itab { width: 100%; border-collapse: collapse; }
+.itab th {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--on-light);
+  padding-bottom: 8px; border-bottom: 1px solid var(--sand-deep);
+  text-align: left;
+}
+.itab td { padding: 9px 0; border-bottom: 1px solid rgba(61,31,10,0.09); vertical-align: top; font-size: 11px; }
+.itab tr:last-child td { border-bottom: none; }
+.i-n { color: var(--date-brown); font-weight: 600; width: 36%; padding-right: 10px; }
+.i-d { font-family: 'DM Mono', monospace; width: 14%; padding-right: 10px; }
+.i-w { color: var(--on-light); font-weight: 400; line-height: 1.5; }
+.panel-btn {
+  margin-top: 24px; width: 100%; padding: 13px;
+  background: var(--sand-deep); border: 1.5px solid rgba(61,31,10,0.15);
+  border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--date-mid); cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.panel-btn:hover { border-color: var(--amber); color: var(--date-brown); }
+
+/* ── SCIENCE ── */
+#science {
+  background: var(--off-white); padding: 100px 44px;
+  border-top: 1px solid var(--sand-deep);
+}
+.sci-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.sci-card {
+  background: var(--sand-deep); border: 1px solid rgba(61,31,10,0.1);
+  border-radius: 18px; padding: 36px 28px;
+  transition: border-color 0.25s, transform 0.25s;
+  opacity: 0; transform: translateY(16px);
+}
+.sci-card.visible {
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s;
+}
+.sci-card:hover { border-color: rgba(61,31,10,0.22); transform: translateY(-4px); }
+.sci-n { font-size: 48px; font-weight: 800; color: rgba(196,114,26,0.35); line-height: 1; letter-spacing: -0.02em; margin-bottom: 12px; }
+.sci-t { font-size: 14px; font-weight: 700; color: var(--date-brown); margin-bottom: 10px; }
+.sci-b { font-size: 13px; font-weight: 400; color: rgba(61,31,10,0.62); line-height: 1.7; }
+.sci-b strong { font-weight: 600; color: var(--date-brown); }
+
+/* ── COMPARE ── */
+#compare {
+  background: var(--sand-deep); padding: 100px 44px;
+  border-top: 1px solid rgba(61,31,10,0.08);
+}
+.cmp-wrap {
+  margin-top: 48px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cmp-frame {
+  position: relative;
+  padding-top: 68px;
+}
+.cmp-hero-card {
+  position: absolute;
+  left: 240px; top: 0;
+  width: 160px; height: 100%;
+  background: var(--amber);
+  border-radius: 18px;
+  z-index: 2;
+  box-shadow: 0 8px 40px rgba(196,114,26,0.4), 0 -4px 24px rgba(196,114,26,0.18);
+}
+.chc-brand { padding: 20px 12px 12px; text-align: center; }
+.chc-logo {
+  font-size: 23px; font-weight: 800;
+  letter-spacing: -0.01em; color: rgba(255,255,255,0.96); line-height: 1;
+}
+.chc-dot { color: rgba(255,255,255,0.5); }
+.chc-sub {
+  font-size: 8px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.48); margin-top: 6px;
+}
+.cmp-cgrid {
+  display: grid;
+  grid-template-columns: 240px 160px 1fr 1fr 1fr;
+  background: var(--off-white);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.cg-h-feat { padding: 14px 22px; border-bottom: 1px solid rgba(61,31,10,0.07); }
+.cg-h-tamr { position: relative; z-index: 3; border-bottom: 1px solid rgba(255,255,255,0.2); }
+.cg-h-oth {
+  padding: 12px 10px;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: rgba(61,31,10,0.38); text-align: center;
+  border-bottom: 1px solid rgba(61,31,10,0.07);
+  border-left: 1px solid rgba(61,31,10,0.05);
+  display: flex; align-items: center; justify-content: center; line-height: 1.4;
+}
+.cg-feat {
+  padding: 20px 22px;
+  font-size: 13px; font-weight: 600;
+  color: var(--date-brown); line-height: 1.3;
+  border-bottom: 1px solid rgba(61,31,10,0.07);
+  display: flex; align-items: center;
+}
+.cg-tamr {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 16px 8px; gap: 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.cg-oth {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 16px 8px; gap: 4px;
+  border-bottom: 1px solid rgba(61,31,10,0.07);
+  border-left: 1px solid rgba(61,31,10,0.05);
+}
+.cmp-cgrid > div:nth-last-child(-n+5) { border-bottom: none; }
+.cg-lw {
+  font-size: 8px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: rgba(255,255,255,0.58); text-align: center;
+}
+.cg-l {
+  font-size: 8px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: rgba(61,31,10,0.28); text-align: center;
+}
+.cg-na { font-size: 14px; color: rgba(61,31,10,0.18); font-family: 'DM Mono', monospace; }
+
+/* ── WAITLIST ── */
+#waitlist {
+  background: var(--date-brown); padding: 100px 44px;
+  border-top: 1px solid var(--border);
+}
+.wl-h {
+  font-size: clamp(40px, 5.5vw, 72px); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.0; color: var(--sand);
+  margin-bottom: 18px;
+}
+.wl-h .am { color: var(--amber); }
+.wl-sub { font-size: 14px; font-weight: 400; color: var(--sand-muted); line-height: 1.75; max-width: 400px; }
+.form-col { display: flex; flex-direction: column; gap: 10px; }
+.form-col input, .form-col select {
+  width: 100%; padding: 14px 18px;
+  background: var(--bg-5); border: 1.5px solid var(--border-soft);
+  border-radius: 12px; color: var(--sand);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.2s;
+  appearance: none; -webkit-appearance: none;
+}
+.form-col input::placeholder { color: var(--sand-muted); }
+.form-col select { color: var(--sand-muted); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C4721A'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px;
+}
+.form-col select option { background: var(--bg-5); color: var(--sand); }
+.form-col input:focus, .form-col select:focus { border-color: var(--amber); }
+.btn-sub {
+  width: 100%; padding: 15px;
+  background: var(--amber); color: var(--black);
+  border-radius: 100px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 13px; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-sub:hover { background: var(--amber-light); transform: translateY(-1px); }
+.form-note { font-size: 11px; color: var(--sand-muted); text-align: center; transition: color 0.3s; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); padding: 28px 44px;
+  border-top: 1px solid var(--border-soft);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-logo { font-size: 18px; font-weight: 800; color: rgba(242,235,217,0.25); letter-spacing: -0.01em; }
+.foot-logo .dot { color: rgba(196,114,26,0.45); }
+.foot-copy { font-size: 11px; color: rgba(242,235,217,0.15); }
+
+/* ── SEC HEADER shared ── */
+.sec-head { margin-bottom: 0; }
+.sec-h2 {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.05; color: var(--sand);
+}
+
+/* ── HERO LIGHT OVERRIDES ── */
+#hero .outline {
+  -webkit-text-stroke: 2px rgba(61,31,10,0.22);
+  color: transparent;
+}
+#hero .btn-ghost {
+  border-color: rgba(61,31,10,0.2);
+  color: rgba(61,31,10,0.65);
+}
+#hero .btn-ghost:hover {
+  border-color: var(--amber);
+  color: var(--date-brown);
+}
+
+/* ── LIGHT-SECTION OVERRIDES ── */
+#science .sec-h2, #compare .sec-h2 { color: var(--date-brown); }
+#science .outline, #compare .outline {
+  -webkit-text-stroke: 2px rgba(61,31,10,0.18);
+  color: transparent;
+}
+#science .pill {
+  background: rgba(196,114,26,0.1);
+  border-color: rgba(196,114,26,0.25);
+}
+#compare .pill {
+  background: rgba(196,114,26,0.1);
+  border-color: rgba(196,114,26,0.25);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero-main { grid-template-columns: 1fr; padding: 40px 24px 32px; }
+  .hero-img-wrap { order: -1; }
+  .hero-img-wrap img { max-width: 320px; }
+  #problem { padding: 80px 24px; }
+  .two-col { grid-template-columns: 1fr; gap: 48px; }
+  #why-dates { padding: 80px 24px; }
+  .wd-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .stat-row { grid-template-columns: 110px 1fr; gap: 16px; }
+  #products { padding: 80px 24px; }
+  .panel { grid-template-columns: 1fr; }
+  .panel-vis { min-height: 320px; }
+  .badges { display: none; }
+  .panel-det { border-left: none; border-top: 1px solid var(--sand-deep); padding: 36px 28px; }
+  #science { padding: 80px 24px; }
+  .sci-grid { grid-template-columns: 1fr 1fr; }
+  .sci-grid .sci-card:nth-child(3) { grid-column: span 2; }
+  #compare { padding: 80px 24px; }
+  .cmp-wrap { margin: 48px -24px 0; padding: 0 24px; }
+  #waitlist { padding: 80px 24px; }
+  .two-col.wl { grid-template-columns: 1fr; gap: 48px; }
+  footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 20px; height: 58px; }
+  #hero { padding-top: 58px; }
+  .hero-main { padding: 28px 20px 20px; gap: 28px; }
+  h1.hero-h1 { font-size: clamp(44px, 12vw, 70px); }
+  #problem, #why-dates, #products, #science, #compare, #waitlist { padding: 60px 20px; }
+  .stat-num { font-size: 48px; }
+  .stat-row { grid-template-columns: 90px 1fr; }
+  .tab .t-time { display: none; }
+  .tab { padding: 10px 0; }
+  .t-name { font-size: 14px; }
+  .panel-vis { padding: 32px 20px; min-height: 260px; }
+  .panel-vis svg { width: 160px; height: auto; }
+  .sci-grid { grid-template-columns: 1fr; }
+  .sci-grid .sci-card:nth-child(3) { grid-column: span 1; }
+  .wl-h { font-size: clamp(38px, 10vw, 54px); }
+  footer { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">TAMR<span class="dot">.</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#waitlist">Waitlist</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">Get Early Access</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg">TAMR</div>
+  <div class="hero-main">
+    <div class="hero-left">
+      <h1 class="hero-h1 fade d2">Your workout is <span class="outline">broken.</span></h1>
+      <p class="hero-sub fade d3">Most athletes skip intra-workout nutrition entirely. The ones who don't rely on <strong>Haribo, Skittles, or maltodextrin powder.</strong> There's a better way — and it grows in the ground.</p>
+      <div class="hero-btns fade d4">
+        <a href="#waitlist" class="btn-primary">Get Early Access</a>
+        <a href="#science" class="btn-ghost">See the science</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap fade d3">
+      <img src="date-hero.png" alt="TAMR performance date">
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Natural Pre-Workout</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Intra-Workout Fuel</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Recovery</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Cognitive Performance</span><span class="ticker-item">·</span>
+    <span class="ticker-item">No Added Sugar</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Naturally Sweet from Dates</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Creapure Creatine</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Built for Weight Training</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Endurance Ready</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Natural Pre-Workout</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Intra-Workout Fuel</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Recovery</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Cognitive Performance</span><span class="ticker-item">·</span>
+    <span class="ticker-item">No Added Sugar</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Naturally Sweet from Dates</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Creapure Creatine</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Built for Weight Training</span><span class="ticker-item">·</span>
+    <span class="ticker-item">Endurance Ready</span><span class="ticker-item">·</span>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="pill"><span class="pill-dot"></span>The problem</div>
+  <h2 class="sec-h2" style="font-size:clamp(36px,4.5vw,58px)">You're leaving gains on the <span class="outline">floor.</span></h2>
+  <p class="prob-body">Intra-workout carbohydrate timing is one of the most evidence-backed strategies in sports nutrition. <strong>Most people don't do it.</strong> The ones who do grab Skittles or maltodextrin. TAMR delivers fast carbs, creatine, electrolytes, and amino acids in the same bite — <strong>from a whole food, with zero artificial ingredients.</strong></p>
+</section>
+
+<section id="why-dates">
+  <div class="wd-wrap">
+    <div class="stats-panel">
+      <div class="stats-kicker">Why the date works</div>
+      <div class="stat-row">
+        <div class="stat-num">~70%</div>
+        <div class="stat-content">
+          <div class="stat-label">Natural Glucose + Fructose</div>
+          <p class="stat-desc">Peak glycemic response within 15 minutes. Fast enough for intra-workout use.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">508mg</div>
+        <div class="stat-content">
+          <div class="stat-label">Potassium per 100g</div>
+          <p class="stat-desc">25% of daily value. The primary electrolyte lost during training. Built into the base ingredient.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">9.5g</div>
+        <div class="stat-content">
+          <div class="stat-label">Dietary Fibre per 100g</div>
+          <p class="stat-desc">Slows glucose slightly for sustained energy without blunting the pre-workout effect.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">0</div>
+        <div class="stat-content">
+          <div class="stat-label">Artificial Ingredients</div>
+          <p class="stat-desc">Every active ingredient in TAMR has a peer-reviewed reason to be there.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wd-cards">
+      <div class="stats-kicker">What goes wrong</div>
+      <div class="wd-card-row">
+        <div class="wd-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 23h24"/>
+            <rect x="3" y="5" width="5" height="18" rx="0.5"/>
+            <rect x="12" y="11" width="5" height="12" rx="0.5"/>
+            <rect x="21" y="17" width="5" height="6" rx="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="wd-card-label">Glycogen Depletion</div>
+          <p class="wd-card-desc">After 45–60 min of high-intensity training, glycogen drops. Output drops. Pump disappears. Cortisol spikes. Most athletes train through this without knowing why the second half always feels worse.</p>
+        </div>
+      </div>
+      <div class="wd-card-row">
+        <div class="wd-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 2L7 15h8l-2 11 11-15h-9L15 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="wd-card-label">Brain Glucose Drop</div>
+          <p class="wd-card-desc">The brain consumes ~20% of your body's glucose. Low blood sugar mid-session causes fatigue, poor motor output, and the feeling of being mentally checked out — not just physically tired.</p>
+        </div>
+      </div>
+      <div class="wd-card-row">
+        <div class="wd-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="14" r="11"/>
+            <path d="M7.2 7.2L20.8 20.8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="wd-card-label">Candy Isn't the Answer</div>
+          <p class="wd-card-desc">Sour Patch Kids work — sort of. Fast carbs, yes. But they're artificial dyes and corn syrup with nothing else. TAMR delivers the same glucose hit plus creatine, electrolytes, and amino acids. Same convenience. No compromise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="prod-hdr">
+    <div>
+      <div class="pill" style="margin-bottom:16px"><span class="pill-dot"></span>The line</div>
+      <h2 class="prod-title">One date.<br><span class="outline">Every moment.</span></h2>
+    </div>
+    <button class="link-ghost">View all →</button>
+  </div>
+
+  <div class="tab-row">
+    <button class="tab" data-product="pre"   onclick="switchTab('pre')">  <span class="t-name">Pre</span>  <span class="t-time">45–60 min before</span></button>
+    <button class="tab" data-product="intra" onclick="switchTab('intra')"><span class="t-name">Intra</span><span class="t-time">During training</span></button>
+    <button class="tab" data-product="post"  onclick="switchTab('post')"> <span class="t-name">Post</span> <span class="t-time">Within 30 min after</span></button>
+    <button class="tab" data-product="focus" onclick="switchTab('focus')"><span class="t-name">Focus</span><span class="t-time">Before work · study</span></button>
+  </div>
+
+  <!-- PRE -->
+  <div class="panel" id="panel-pre">
+    <div class="panel-vis vis-pre">
+      <div class="pouch">
+        <img src="tamr-pre.jpg" alt="TAMR Pre — Pre-workout">
+        <div class="badges">
+          <div class="badge"><span class="b-name">Creapure Creatine</span><span class="b-dose">5g</span></div>
+          <div class="badge"><span class="b-name">L-Citrulline</span><span class="b-dose">3g</span></div>
+          <div class="badge"><span class="b-name">Electrolytes</span><span class="b-dose">Na · K</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-det">
+      <div class="det-kicker" style="color:var(--pre)">Pre-workout</div>
+      <div class="det-name" style="color:var(--pre)">Pre</div>
+      <div class="det-tag">Prime the engine.</div>
+      <div class="det-label">How to use</div>
+      <p class="det-how">Eat 3 dates 45–60 minutes before training. The date's fast carbs trigger an insulin response that drives creatine into muscle via GLUT4. Carb co-ingestion is part of the mechanism — don't take with water alone.</p>
+      <div class="det-label">What's inside</div>
+      <table class="itab">
+        <thead><tr><th style="width:36%">Ingredient</th><th style="width:14%">Dose</th><th>Why it's here</th></tr></thead>
+        <tbody>
+          <tr><td class="i-n">Medjool date</td><td class="i-d" style="color:var(--amber)">3 whole</td><td class="i-w">Fast carbs for GLUT4-driven glucose uptake in working muscle</td></tr>
+          <tr><td class="i-n">Creapure® Creatine</td><td class="i-d" style="color:var(--pre)">5g</td><td class="i-w">Increases ATP regeneration, strength, and muscle hydration</td></tr>
+          <tr><td class="i-n">L-Citrulline</td><td class="i-d" style="color:var(--pre)">3g</td><td class="i-w">Drives nitric oxide production, blood flow, and pump</td></tr>
+          <tr><td class="i-n">Sodium (Himalayan)</td><td class="i-d" style="color:var(--pre)">200mg</td><td class="i-w">Primary electrolyte lost in sweat</td></tr>
+          <tr><td class="i-n">Potassium (as KCl)</td><td class="i-d" style="color:var(--pre)">150mg</td><td class="i-w">Muscle contraction and cramp prevention</td></tr>
+        </tbody>
+      </table>
+      <button class="panel-btn">Coming soon — join the waitlist</button>
+    </div>
+  </div>
+
+  <!-- INTRA -->
+  <div class="panel" id="panel-intra">
+    <div class="panel-vis vis-intra">
+      <div class="pouch">
+        <img src="tamr-intra.jpg" alt="TAMR Intra — During workout">
+        <div class="badges">
+          <div class="badge"><span class="b-name">BCAAs 2:1:1</span><span class="b-dose">4g</span></div>
+          <div class="badge"><span class="b-name">Magnesium</span><span class="b-dose">200mg</span></div>
+          <div class="badge"><span class="b-name">Electrolytes</span><span class="b-dose">Na · K</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-det">
+      <div class="det-kicker" style="color:var(--intra)">Intra-workout</div>
+      <div class="det-name" style="color:var(--intra)">Intra</div>
+      <div class="det-tag">Keep the burn going.</div>
+      <div class="det-label">How to use</div>
+      <p class="det-how">Eat 1–2 dates every 20–30 minutes during training. No fat, no heavy carrier — formulated for rapid gastric transit. For sessions over 60 minutes or high-intensity cardio, take a second serving at the midpoint.</p>
+      <div class="det-label">What's inside</div>
+      <table class="itab">
+        <thead><tr><th style="width:36%">Ingredient</th><th style="width:14%">Dose</th><th>Why it's here</th></tr></thead>
+        <tbody>
+          <tr><td class="i-n">Medjool date</td><td class="i-d" style="color:var(--amber)">3 whole</td><td class="i-w">Fast carbs replenish glycogen in real time, preventing performance drop</td></tr>
+          <tr><td class="i-n">BCAAs (2:1:1)</td><td class="i-d" style="color:var(--intra)">4g</td><td class="i-w">Leucine, isoleucine, valine. Reduces muscle catabolism mid-session.</td></tr>
+          <tr><td class="i-n">Magnesium glycinate</td><td class="i-d" style="color:var(--intra)">200mg</td><td class="i-w">Anti-cramp electrolyte. Tasteless in glycinate form.</td></tr>
+          <tr><td class="i-n">Sodium (Himalayan)</td><td class="i-d" style="color:var(--intra)">200mg</td><td class="i-w">Replenishes sweat losses. Maintains intracellular fluid.</td></tr>
+          <tr><td class="i-n">Potassium (as KCl)</td><td class="i-d" style="color:var(--intra)">200mg</td><td class="i-w">Works with sodium to prevent cramping in long sessions.</td></tr>
+          <tr><td class="i-n">Citric acid</td><td class="i-d" style="color:var(--intra)">trace</td><td class="i-w">Natural sour accent. Enhances palatability mid-workout.</td></tr>
+        </tbody>
+      </table>
+      <button class="panel-btn">Coming soon — join the waitlist</button>
+    </div>
+  </div>
+
+  <!-- POST -->
+  <div class="panel" id="panel-post">
+    <div class="panel-vis vis-post">
+      <div class="pouch">
+        <img src="tamr-post.jpg" alt="TAMR Post — Recovery">
+        <div class="badges">
+          <div class="badge"><span class="b-name">Tart Cherry</span><span class="b-dose">500mg</span></div>
+          <div class="badge"><span class="b-name">Magnesium Glycinate</span><span class="b-dose">200mg</span></div>
+          <div class="badge"><span class="b-name">Zinc Bisglycinate</span><span class="b-dose">15mg</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-det">
+      <div class="det-kicker" style="color:var(--post)">Post-workout</div>
+      <div class="det-name" style="color:var(--post)">Post</div>
+      <div class="det-tag">Recover faster.</div>
+      <div class="det-label">How to use</div>
+      <p class="det-how">Eat within 30 minutes of finishing training. Fast carbs replenish glycogen at peak insulin sensitivity. Anti-inflammatory compounds absorb alongside the glucose spike. The post-workout window is real.</p>
+      <div class="det-label">What's inside</div>
+      <table class="itab">
+        <thead><tr><th style="width:36%">Ingredient</th><th style="width:14%">Dose</th><th>Why it's here</th></tr></thead>
+        <tbody>
+          <tr><td class="i-n">Medjool date</td><td class="i-d" style="color:var(--amber)">3 whole</td><td class="i-w">Rapid glycogen replenishment at peak post-exercise insulin sensitivity</td></tr>
+          <tr><td class="i-n">Tart cherry (Montmorency)</td><td class="i-d" style="color:var(--post)">500mg</td><td class="i-w">Most evidence-backed natural anti-inflammatory. Reduces DOMS.</td></tr>
+          <tr><td class="i-n">Magnesium glycinate</td><td class="i-d" style="color:var(--post)">200mg</td><td class="i-w">Recovery and sleep quality. Depleted by training.</td></tr>
+          <tr><td class="i-n">Zinc bisglycinate</td><td class="i-d" style="color:var(--post)">15mg</td><td class="i-w">Testosterone maintenance, immune function, tissue repair.</td></tr>
+          <tr><td class="i-n">L-Glutamine</td><td class="i-d" style="color:var(--post)">2g</td><td class="i-w">Gut lining integrity and muscle cell hydration post-training.</td></tr>
+        </tbody>
+      </table>
+      <button class="panel-btn">Coming soon — join the waitlist</button>
+    </div>
+  </div>
+
+  <!-- FOCUS -->
+  <div class="panel" id="panel-focus">
+    <div class="panel-vis vis-focus">
+      <div class="pouch">
+        <img src="tamr-focus.jpg" alt="TAMR Focus — Cognitive performance">
+        <div class="badges">
+          <div class="badge"><span class="b-name">L-Theanine</span><span class="b-dose">200mg</span></div>
+          <div class="badge"><span class="b-name">Lion's Mane</span><span class="b-dose">500mg</span></div>
+          <div class="badge"><span class="b-name">Natural Caffeine</span><span class="b-dose">75mg</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-det">
+      <div class="det-kicker" style="color:var(--focus)">Cognitive performance</div>
+      <div class="det-name" style="color:var(--focus)">Focus</div>
+      <div class="det-tag">Think clearer.</div>
+      <div class="det-label">How to use</div>
+      <p class="det-how">Eat 30–45 minutes before a focused work session or study block. The theanine-caffeine stack produces calm, sustained focus without jitteriness or crash. The date's glucose feeds the brain steadily over 90–120 minutes.</p>
+      <div class="det-label">What's inside</div>
+      <table class="itab">
+        <thead><tr><th style="width:36%">Ingredient</th><th style="width:14%">Dose</th><th>Why it's here</th></tr></thead>
+        <tbody>
+          <tr><td class="i-n">Medjool date</td><td class="i-d" style="color:var(--amber)">3 whole</td><td class="i-w">Slow-steady glucose for the brain. Prevents mental fade from low blood sugar.</td></tr>
+          <tr><td class="i-n">L-Theanine</td><td class="i-d" style="color:var(--focus)">200mg</td><td class="i-w">Calm focus via alpha brain waves. Eliminates caffeine jitteriness.</td></tr>
+          <tr><td class="i-n">Natural caffeine (green tea)</td><td class="i-d" style="color:var(--focus)">75mg</td><td class="i-w">Clean alertness without anxiety or crash when paired with theanine.</td></tr>
+          <tr><td class="i-n">Lion's Mane (≥30% beta-glucan)</td><td class="i-d" style="color:var(--focus)">500mg</td><td class="i-w">Promotes NGF synthesis. Supports memory and neuroplasticity.</td></tr>
+          <tr><td class="i-n">Cardamom</td><td class="i-d" style="color:var(--focus)">trace</td><td class="i-w">Masks Lion's Mane earthiness. Anti-inflammatory. Signature flavour.</td></tr>
+        </tbody>
+      </table>
+      <button class="panel-btn">Coming soon — join the waitlist</button>
+    </div>
+  </div>
+</section>
+
+<section id="science">
+  <div class="pill"><span class="pill-dot"></span>Why it works</div>
+  <h2 class="sec-h2">The mechanism<br><span class="outline">behind the date.</span></h2>
+  <div class="sci-grid">
+    <div class="sci-card">
+      <div class="sci-n">01</div>
+      <div class="sci-t">GLUT4 Translocation</div>
+      <p class="sci-b">During high-intensity exercise, muscle cells activate <strong>GLUT4 glucose transporters independent of insulin.</strong> The date's glucose enters the cell directly, bypassing the usual metabolic bottleneck. Fast carbs mid-session feed the engine while it burns.</p>
+    </div>
+    <div class="sci-card">
+      <div class="sci-n">02</div>
+      <div class="sci-t">Creatine + Carbs</div>
+      <p class="sci-b">Insulin drives creatine into muscle. Eating creatine with fast carbohydrates creates an <strong>insulin spike that pushes more creatine into the cell.</strong> The date isn't just the delivery vehicle — it's an active part of the formula.</p>
+    </div>
+    <div class="sci-card">
+      <div class="sci-n">03</div>
+      <div class="sci-t">Anti-Catabolic Effect</div>
+      <p class="sci-b">Exogenous glucose during training <strong>blunts cortisol-driven tissue breakdown.</strong> Stable blood glucose reduces the catabolic signal, preserves lean mass, and cuts post-workout fatigue. An intra-workout date is a physiological intervention, not a snack.</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="pill"><span class="pill-dot"></span>Why TAMR</div>
+  <h2 class="sec-h2">vs the<br><span class="outline">alternatives.</span></h2>
+  <div class="cmp-wrap">
+    <div class="cmp-frame">
+
+      <!-- Elevated TAMR hero column -->
+      <div class="cmp-hero-card">
+        <div class="chc-brand">
+          <div class="chc-logo">TAMR<span class="chc-dot">.</span></div>
+          <div class="chc-sub">Performance Date</div>
+        </div>
+      </div>
+
+      <div class="cmp-cgrid">
+
+        <!-- Header row -->
+        <div class="cg-h-feat"></div>
+        <div class="cg-h-tamr"></div>
+        <div class="cg-h-oth">Candy<br>/ Gummies</div>
+        <div class="cg-h-oth">Malto<br>Powder</div>
+        <div class="cg-h-oth">Nothing</div>
+
+        <!-- Row 1: Fast-release carbs -->
+        <div class="cg-feat">Fast-release carbs</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-lw">Natural</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5"/><path d="M7.5 11l2.5 2.5 5-5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-l">Artificial</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5"/><path d="M7.5 11l2.5 2.5 5-5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-l">Synthetic</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- Row 2: Creatine included -->
+        <div class="cg-feat">Creatine included</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-lw">5g Creapure</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- Row 3: Electrolytes -->
+        <div class="cg-feat">Electrolytes</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-lw">Na · K · Mg</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5"/><path d="M7.5 11l2.5 2.5 5-5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-l">Partial</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- Row 4: Zero artificial ingredients -->
+        <div class="cg-feat">Zero artificial<br>ingredients</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth"><span class="cg-na">—</span></div>
+
+        <!-- Row 5: Whole food base -->
+        <div class="cg-feat">Whole food base</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cg-lw">Date</div>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- Row 6: Portable / no prep -->
+        <div class="cg-feat">Portable / no prep</div>
+        <div class="cg-tamr">
+          <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/><path d="M8.5 13l3 3 6-6" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5"/><path d="M7.5 11l2.5 2.5 5-5" stroke="rgba(61,31,10,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cg-oth">
+          <svg width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="9.5" stroke="rgba(61,31,10,0.18)" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="rgba(61,31,10,0.18)" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div class="cg-l">Needs water</div>
+        </div>
+        <div class="cg-oth"><span class="cg-na">—</span></div>
+
+      </div><!-- /cmp-cgrid -->
+    </div><!-- /cmp-frame -->
+  </div>
+</section>
+
+<section id="waitlist">
+  <div class="two-col wl">
+    <div>
+      <h2 class="wl-h">Train smarter.<br><span class="am">Start here.</span></h2>
+    </div>
+    <form class="form-col" id="waitlist-form">
+      <input type="email" placeholder="Email address" required>
+      <input type="text"  placeholder="First name" required>
+      <select required>
+        <option value="" disabled selected>Which product interests you most?</option>
+        <option>TAMR Pre — Pre-workout</option>
+        <option>TAMR Intra — During workout</option>
+        <option>TAMR Post — Recovery</option>
+        <option>TAMR Focus — Cognitive</option>
+        <option>All of them</option>
+      </select>
+      <button type="submit" class="btn-sub" id="waitlist-btn">Join the waitlist →</button>
+      <p class="form-note" id="form-note">No spam. Launch notification only.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">TAMR<span class="dot">.</span></div>
+</footer>
+
+<script>
+var cur = null;
+
+function switchTab(p) {
+  if (cur === p) return;
+
+  if (cur) {
+    var oldPanel = document.getElementById('panel-' + cur);
+    var oldTab   = document.querySelector('[data-product="' + cur + '"]');
+    if (oldPanel) {
+      oldPanel.classList.remove('p-fade');
+      setTimeout(function(){ oldPanel.classList.remove('p-show'); }, 280);
+    }
+    if (oldTab) oldTab.className = 'tab';
+  }
+
+  cur = p;
+  var panel = document.getElementById('panel-' + p);
+  var tab   = document.querySelector('[data-product="' + p + '"]');
+
+  if (tab) tab.classList.add('t-' + p);
+
+  if (panel) {
+    panel.querySelectorAll('.badge').forEach(function(b){ b.classList.remove('bin'); });
+    panel.classList.add('p-show');
+    setTimeout(function(){
+      panel.classList.add('p-fade');
+      var badges = panel.querySelectorAll('.badge');
+      var delays = [100, 220, 340];
+      badges.forEach(function(b, i){
+        setTimeout(function(){ b.classList.add('bin'); }, delays[i] || 100);
+      });
+    }, 20);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  setTimeout(function(){ switchTab('pre'); }, 120);
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var siblings = el.parentElement.children;
+        var idx = Array.prototype.indexOf.call(siblings, el);
+        el.style.transitionDelay = (idx * 0.1) + 's';
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.wd-card-row, .sci-card').forEach(function(el){
+    observer.observe(el);
+  });
+
+  document.getElementById('waitlist-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn  = document.getElementById('waitlist-btn');
+    var note = document.getElementById('form-note');
+    btn.textContent     = "You're on the list ✓";
+    btn.style.background = 'var(--bg-4)';
+    btn.style.color      = 'var(--sand)';
+    btn.disabled         = true;
+    note.textContent     = "We'll be in touch before launch.";
+    note.style.color     = 'var(--amber)';
+  });
+});
+</script>
+</body>
+</html>
